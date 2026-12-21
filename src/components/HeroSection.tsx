@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { PROFILE } from "@/data/portfolioData";
 
 interface HeroSectionProps {
@@ -67,8 +68,21 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
             </div>
           </div>
 
-          {/* Right Column: Minimal Monospaced Status Block */}
-          <div className="lg:col-span-5 lg:pt-sm">
+          {/* Right Column: Portrait & Minimal Monospaced Status Block */}
+          <div className="lg:col-span-5 flex flex-col gap-lg">
+            <div className="flex items-center">
+              <div className="relative w-28 h-28 md:w-[120px] md:h-[120px] rounded-full overflow-hidden border border-border bg-surface-hover shrink-0">
+                <Image
+                  src="/ProfilePicture/WasifDp.png"
+                  alt={PROFILE.name}
+                  fill
+                  sizes="(max-width: 768px) 112px, 120px"
+                  className="object-cover"
+                  priority
+                />
+              </div>
+            </div>
+
             <div className="border-t border-border">
               <dl className="divide-y divide-border border-b border-border">
                 <div className="py-md flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-xs">
