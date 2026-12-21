@@ -1,24 +1,45 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Sans, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import SmoothScroll from "@/components/SmoothScroll";
-import { ThemeProvider } from "@/components/ThemeProvider";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-space-grotesk",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const ibmPlexSans = IBM_Plex_Sans({
   subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-ibm-plex-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Mohammad Wasif Ahad | Full-Stack & AI Engineer",
-  description: "Portfolio of Mohammad Wasif Ahad - Full-Stack Developer, AI Engineer, and Agentic Workflow Architect specializing in immersive digital ecosystems.",
-  icons: {
-    icon: "/Projects/FavIcon.ico",
+  metadataBase: new URL("https://www.wasif23ahad.me"),
+  title: "Mohammad Wasif Ahad — AI Engineer",
+  description:
+    "Portfolio of Mohammad Wasif Ahad, an AI Engineer building production LLM systems, agentic workflows, and security-first backends.",
+  openGraph: {
+    title: "Mohammad Wasif Ahad — AI Engineer",
+    description:
+      "Portfolio of Mohammad Wasif Ahad, an AI Engineer building production LLM systems, agentic workflows, and security-first backends.",
+    type: "website",
+    url: "https://www.wasif23ahad.me",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mohammad Wasif Ahad — AI Engineer",
+    description:
+      "Portfolio of Mohammad Wasif Ahad, an AI Engineer building production LLM systems, agentic workflows, and security-first backends.",
   },
 };
 
@@ -28,22 +49,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-text-primary selection:bg-ai-accent/30 selection:text-ai-accent`}
-      >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem={false}
-          disableTransitionOnChange
-        >
-          <SmoothScroll>
-            <main className="relative flex min-h-screen flex-col">
-              {children}
-            </main>
-          </SmoothScroll>
-        </ThemeProvider>
+    <html
+      lang="en"
+      className={`${spaceGrotesk.variable} ${ibmPlexSans.variable} ${jetbrainsMono.variable} dark scroll-smooth`}
+    >
+      <body className="bg-surface text-on-surface font-body antialiased selection:bg-accent selection:text-on-accent">
+        {children}
       </body>
     </html>
   );

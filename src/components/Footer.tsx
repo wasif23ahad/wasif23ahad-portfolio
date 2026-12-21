@@ -1,52 +1,97 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
+import { useSyncExternalStore } from "react";
+import { PROFILE } from "@/data/portfolioData";
 
-export default function Footer() {
-  const currentYear = new Date().getFullYear();
-  const [time, setTime] = useState(new Date());
-  const [mounted, setMounted] = useState(false);
+const SERVER_TIME_PLACEHOLDER = "--:--:--";
 
-  useEffect(() => {
-    setMounted(true);
-    const timer = setInterval(() => setTime(new Date()), 1000);
-    return () => clearInterval(timer);
-  }, []);
+function formatDhakaTime(): string {
+  try {
+    return new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Dhaka",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    }).format(new Date());
+  } catch {
+    return SERVER_TIME_PLACEHOLDER;
+  }
+}
 
-  const formatTime = (date: Date) => {
-    const options: Intl.DateTimeFormatOptions = {
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: true,
-      timeZoneName: 'shortOffset'
-    };
-    return date.toLocaleTimeString('en-US', options);
-  };
+let cachedDhakaTime = "";
+
+function getClientDhakaTime(): string {
+  if (!cachedDhakaTime) {
+    cachedDhakaTime = formatDhakaTime();
+  }
+  return cachedDhakaTime;
+}
+
+function getServerDhakaTime(): string {
+  return SERVER_TIME_PLACEHOLDER;
+}
+
+function subscribeDhakaTime(onStoreChange: () => void): () => void {
+  cachedDhakaTime = formatDhakaTime();
+  const interval = window.setInterval(() => {
+    const next = formatDhakaTime();
+    if (next !== cachedDhakaTime) {
+      cachedDhakaTime = next;
+      onStoreChange();
+    }
+  }, 1000);
+  return () => window.clearInterval(interval);
+}
+
+export function Footer() {
+  const time = useSyncExternalStore(
+    subscribeDhakaTime,
+    getClientDhakaTime,
+    getServerDhakaTime
+  );
 
   return (
-    <footer className="py-12 px-6 border-t border-text-primary/5 bg-surface backdrop-blur-md">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-8">
-          {/* Copyright - Left/Center */}
-          <div className="text-center md:text-left">
-            <span className="block text-[10px] text-text-secondary uppercase tracking-[0.3em] mb-1 font-medium">
-              All Rights Reserved.
-            </span>
-            <p className="text-xl md:text-2xl font-bold text-text-primary tracking-tighter">
-              © {currentYear} MOHAMMAD WASIF AHAD
-            </p>
+    <footer id="contact" className="bg-surface">
+      <div className="max-w-6xl mx-auto px-lg md:px-xl py-xl">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-lg">
+          <div className="flex flex-wrap items-center gap-x-lg gap-y-sm">
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="font-mono text-mono-sm text-on-surface hover:text-accent transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent rounded-sm"
+            >
+              {PROFILE.email}
+            </a>
+            <a
+              href={`tel:${PROFILE.phone}`}
+              className="font-mono text-mono-sm text-on-surface-muted hover:text-on-surface tabular-nums transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent rounded-sm"
+            >
+              {PROFILE.phone}
+            </a>
+            <a
+              href={PROFILE.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-mono-sm text-on-surface-muted hover:text-accent transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent rounded-sm"
+            >
+              GitHub
+            </a>
+            <a
+              href={PROFILE.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-mono-sm text-on-surface-muted hover:text-accent transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent rounded-sm"
+            >
+              LinkedIn
+            </a>
           </div>
 
-          {/* Local Time - Right */}
-          <div className="text-center md:text-right">
-            <span className="block text-[10px] text-text-secondary uppercase tracking-[0.3em] mb-1 font-medium">
-              Local Time
+          <div className="flex flex-wrap items-center gap-lg font-mono text-mono-xs text-on-surface-muted tabular-nums">
+            <span>{PROFILE.copyright}</span>
+            <span className="flex items-center gap-xs">
+              <span className="text-accent">GMT+6</span>
+              <span>{time}</span>
             </span>
-            <div className="flex items-center justify-center md:justify-end gap-2 text-text-primary font-mono text-sm">
-              <span className="text-ai-accent">★</span>
-              <span>{mounted ? formatTime(time) : '--:--:--'}</span>
-            </div>
           </div>
         </div>
       </div>

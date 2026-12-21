@@ -1,102 +1,77 @@
-# Mohammad Wasif Ahad — Portfolio
+# Mohammad Wasif Ahad — AI Engineer Portfolio
 
-A modern, responsive, and visually stunning personal portfolio built with **Next.js 16**, **TypeScript**, and **Tailwind CSS 4**. Features dark/light theme support, smooth scroll animations, and a premium glassmorphism design system.
+A quiet, high-precision technical editorial portfolio built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and **Tailwind CSS v4**, focused on production LLM systems, agentic workflows, evaluation infrastructure, and security-first backends.
 
 🔗 **Live:** [https://www.wasif23ahad.me/](https://www.wasif23ahad.me/)
 
 ---
 
-## ✨ Key Features
+## Architecture & Highlights
 
-- **Dark / Light Theme** — Seamless toggle powered by `next-themes` with theme-aware icons and backgrounds.
-- **Smooth Scroll** — Buttery-smooth page scrolling via [Lenis](https://github.com/darkroomengineering/lenis).
-- **Animated UI** — Page transitions, hover effects, and floating badges using Framer Motion & GSAP.
-- **Glassmorphism Design** — Frosted-glass cards, gradient accents, and a premium aesthetic throughout.
-- **Responsive Navigation** — Pill-style navbar that adapts to mobile with priority-based item visibility.
-- **Project Showcase** — Interactive project cards with detail modals, live links, and GitHub references.
-- **Resume Download** — One-click PDF resume download directly from the hero section.
+- **Editorial Design System** — Matte dark palette (`#0D1117`, `#141922`, `#232A36`) with a single restrained signal-emerald accent (`#34D399`), hairline 1px dividers, and zero visual bloat.
+- **Typography** — `Space Grotesk` (display/headings), `IBM Plex Sans` (body/labels), and `JetBrains Mono` (metadata, dates, stacks) self-hosted via `next/font/google`.
+- **Selected Systems & Archive Case Studies** — Flagship AI engineering systems (`AgentGuard`, `EvalFlow`, `ShohojFlow ERP`, `RAG Document Pipeline`) plus an expandable archive (`Planora`, `FoodHub`, `ParkSmart`), each opening a focused case study modal.
+- **Static Resume PDF Handling** — Direct download and preview of the master resume PDF from `public/Resume/MohammadWasifAhad_Resume.pdf`, plus one-click email copy.
+- **Server-First Next.js App Router** — Static sections (`ExperienceSection`, `TechnicalStackSection`) render as Server Components while interactive modals, scroll-spy navigation, and the hydration-safe `Asia/Dhaka` (`GMT+6`) footer clock run in minimal Client Components.
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Layer | Technology |
 | :--- | :--- |
 | **Framework** | [Next.js 16](https://nextjs.org/) (App Router) |
+| **UI Runtime** | [React 19](https://react.dev/) |
 | **Language** | [TypeScript 5](https://www.typescriptlang.org/) |
 | **Styling** | [Tailwind CSS 4](https://tailwindcss.com/) |
-| **Animations** | [Framer Motion 12](https://www.framer.com/motion/), [GSAP 3](https://gsap.com/) |
-| **Smooth Scroll** | [Lenis](https://github.com/darkroomengineering/lenis) |
-| **Theming** | [next-themes](https://github.com/pacocoursey/next-themes) |
-| **Icons** | [Lucide React](https://lucide.dev/), [Simple Icons](https://simpleicons.org/) |
-| **Charts** | [Recharts](https://recharts.org/) |
-| **Utilities** | clsx, tailwind-merge |
+| **Icons** | [Lucide React](https://lucide.dev/) |
 | **Deployment** | [Vercel](https://vercel.com/) |
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```
+public/
+├── ProfilePicture/                  # Reserved profile image assets
+└── Resume/
+    └── MohammadWasifAhad_Resume.pdf # Master AI Engineer resume PDF
+
 src/
-├── app/              # Next.js App Router (layout, page, globals.css)
+├── app/
+│   ├── favicon.ico
+│   ├── globals.css                  # Tailwind v4 @theme design tokens
+│   ├── layout.tsx                   # Fonts, dark root, SEO metadata
+│   └── page.tsx                     # RSC entry composing PortfolioShell
 ├── components/
-│   ├── Navbar.tsx         # Responsive pill navigation
-│   ├── ThemeToggle.tsx    # Dark/light mode switch
-│   ├── ThemeProvider.tsx  # next-themes wrapper
-│   ├── SmoothScroll.tsx   # Lenis scroll integration
-│   └── sections/
-│       ├── Hero.tsx       # Landing section with profile & badges
-│       ├── About.tsx      # About me
-│       ├── Skills.tsx     # Technologies & skill cards
-│       ├── Experience.tsx # Work & education timeline
-│       ├── Projects.tsx   # Project grid with detail modals
-│       └── Contact.tsx    # Contact form
-├── data/
-│   ├── projects.ts    # Project entries (title, tech, links, etc.)
-│   └── experience.ts  # Work history & education data
-└── lib/
-    └── utils.ts       # cn() utility (clsx + tailwind-merge)
+│   ├── PortfolioShell.tsx           # Client state orchestrator
+│   ├── Header.tsx                   # Sticky nav with scroll-spy & mobile menu
+│   ├── HeroSection.tsx              # Identity, actions & monospaced status ledger
+│   ├── SelectedSystemsSection.tsx   # Flagship systems & clickable archive
+│   ├── ExperienceSection.tsx        # Experience ledger & education (RSC)
+│   ├── TechnicalStackSection.tsx    # 3-column typographic stack (RSC)
+│   ├── Footer.tsx                   # Contact links & live GMT+6 Dhaka clock
+│   ├── CaseStudyModal.tsx           # Flagship & archive case study dialog
+│   └── ResumeModal.tsx              # CV preview & static PDF download/view
+└── data/
+    └── portfolioData.ts             # Single source of truth for content
 ```
 
 ---
 
-## 🚀 Getting Started
-
-### Prerequisites
-
-- **Node.js** ≥ 18
-- **npm** or **pnpm**
-
-### Installation
+## Getting Started
 
 ```bash
-# Clone the repository
-git clone https://github.com/wasif23ahad/wasif23ahad-portfolio.git
-cd wasif23ahad-portfolio
-
-# Install dependencies
 npm install
-
-# Start dev server
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the portfolio.
+Open [http://localhost:3000](http://localhost:3000) to view the portfolio locally.
 
-### Production Build
+### Production Build & Verification
 
 ```bash
+npx tsc --noEmit
+npm run lint
 npm run build
-npm start
 ```
-
----
-
-## 📄 License
-
-This project is for personal use. Feel free to use the structure as inspiration for your own portfolio.
-
----
-
-**Built with ❤️ by [Mohammad Wasif Ahad](https://github.com/wasif23ahad)**
